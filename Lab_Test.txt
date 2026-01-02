@@ -1,0 +1,31 @@
+#include <graphics.h> 
+#include <stdio.h> 
+#include <math.h> 
+#include <dos.h>
+
+int main(){ 
+initwindow(400, 300, "Test"); 
+int x = getmaxx(); 
+int y = getmaxy();
+ 
+int X = x/2; 
+int Y = y/2;
+
+setcolor(YELLOW);
+
+rectangle(5, 5, x-5, y-5);
+line(10, 5, 10, y-5); //left
+line(x-10, 5, x-10, y-5);//right
+circle(X, Y, 30);
+line(10, Y, X-30, Y);//Left of circle
+line(X+30, Y, x-10, Y);//Right of circle
+line(X, Y-5, X, Y+5);//inner-circle
+
+//Quadrant
+line(X, 5, X, y-5);
+
+	while(!kbhit()){
+		delay(200);
+	}	
+return 0;
+}
